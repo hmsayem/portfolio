@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hossain Mahmud – Backend Engineer</title>
+    <!--
+      The stylesheet contains all of the visual styles for the site.  It uses
+      CSS custom properties (variables) to define colours, spacing and fonts
+      which makes it easy to switch between a light and dark theme.  See
+      style.css for details.
+    -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!--
+      Hero section: This introduces the visitor to the site with a striking
+      background and a brief tagline.  A call‑to‑action button encourages
+      visitors to get in touch.
+    -->
+    <header id="hero">
+      <nav class="navbar">
+        <div class="logo">Hossain&nbsp;Mahmud</div>
+        <ul class="nav-links">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <!-- The theme toggle will switch between light and dark modes. -->
+        <button class="theme-toggle" aria-label="Toggle dark mode">
+          <span class="toggle-circle"></span>
+        </button>
+      </nav>
+      <div class="hero-content">
+        <h1>Hossain Mahmud</h1>
+        <p class="tagline">Backend Engineer</p>
+        <a href="#contact" class="cta-btn">Get in touch</a>
+      </div>
+    </header>
+
+    <main>
+
+
+
+      <!-- Experience section highlights recent roles with company logos and concise bullet points. -->
+      <section id="experience" class="section">
+        <div class="container">
+          <h2>Experience</h2>
+          <article class="experience-entry">
+            <div class="company-logo">
+              <!-- Logo is loaded from Clearbit; if offline, fallback alt text will appear -->
+              <img src="https://logo.clearbit.com/cielara.ai" alt="Cielara AI logo" />
+            </div>
+            <div class="experience-details">
+              <h3>Senior Backend Engineer <span class="at">@</span> Cielara&nbsp;AI</h3>
+              <span class="date">Jun&nbsp;2025&nbsp;–&nbsp;Present · United&nbsp;States</span>
+              <ul>
+                <li>Designed and implemented cross‑cloud (AWS &amp; Azure) VM metrics collection to support resource optimization.</li>
+                <li>Automated authentication and scanning of managed Kubernetes clusters (EKS, GKE, AKS) for knowledge graph generation.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-entry">
+            <div class="company-logo">
+              <img src="https://logo.clearbit.com/appscode.com" alt="AppsCode logo" />
+            </div>
+            <div class="experience-details">
+              <h3>Senior Software Engineer <span class="at">@</span> AppsCode</h3>
+              <span class="date">Mar&nbsp;2021&nbsp;–&nbsp;Apr&nbsp;2025 · Bangladesh</span>
+              <ul>
+                <li>Led the development of Stash 2.0 (KubeStash), an advanced iteration of Stash, bringing new capabilities and improved user experience.</li>
+                <li>Developed Kubernetes operators in Go to manage complex backup and recovery workflows.</li>
+                <li>Implemented a retention policy feature to automate the cleanup of older backups, optimizing storage management.</li>
+                <li>Developed NATS backup and recovery plugin with support for various authentication modes.</li>
+                <li>Implemented Point‑in‑Time Recovery (PITR) for MariaDB using Wal‑G for incremental backups and CSI snapshotter for base backups.</li>
+                <li>Mentored junior engineers in the integration of backup plugins for multiple database systems into Stash&nbsp;2.0.</li>
+                <li>Actively contributed to design discussions and code reviews, ensuring high‑quality implementation and maintainability.</li>
+                <li>Wrote comprehensive unit tests to ensure code integrity and reliability.</li>
+                <li>Extended the capabilities of the Stash CLI by introducing new commands to improve usability.</li>
+                <li>Integrated an observability stack with OpenTelemetry , ClickHouse, and Prometheus.</li>
+                <li>Designed Runbooks for Prometheus alerts to automate troubleshooting workflow for database incidents.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Achievements section highlights notable accomplishments such as major releases. -->
+      <section id="achievements" class="section">
+        <div class="container">
+          <h2>Achievements</h2>
+          <article class="achievement-entry">
+            <div class="achievement-logo">
+              <img src="assets/company/kubestash.png" alt="KubeStash logo" />
+            </div>
+            <div class="achievement-details">
+              <h3>Stash&nbsp;2.0 (KubeStash)</h3>
+              <p>Successfully led and shipped Stash 2.0, a next-gen Kubernetes backup and recovery platform for Kubernetes.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+
+      <!-- Skills section presents technologies with clean logos instead of categories. -->
+      <section id="skills" class="section">
+        <div class="container">
+          <h2>Skills</h2>
+          <div class="skills-icons">
+            <div class="skill"><img src="assets/skills/golang.svg" alt="Golang"><span>Golang</span></div>
+            <div class="skill"><img src="assets/skills/code.svg" alt="C++"><span>C++</span></div>
+            <div class="skill"><img src="assets/skills/python.svg" alt="Python"><span>Python</span></div>
+            <div class="skill"><img src="assets/skills/docker.svg" alt="Docker"><span>Docker</span></div>
+            <div class="skill"><img src="assets/skills/cubes.svg" alt="Kubernetes"><span>Kubernetes</span></div>
+            <div class="skill"><img src="assets/skills/ship.svg" alt="Helm"><span>Helm</span></div>
+            <div class="skill"><img src="assets/skills/chart-line.svg" alt="Prometheus &amp; Grafana"><span>Prometheus &amp; Grafana</span></div>
+            <div class="skill"><img src="assets/skills/tower-broadcast.svg" alt="OpenTelemetry"><span>OpenTelemetry</span></div>
+            <div class="skill"><img src="assets/skills/link.svg" alt="REST"><span>REST</span></div>
+            <div class="skill"><img src="assets/skills/git.svg" alt="Git"><span>Git</span></div>
+            <div class="skill"><img src="assets/skills/linux.svg" alt="Linux"><span>Linux</span></div>
+            <div class="skill"><img src="assets/skills/aws.svg" alt="AWS"><span>AWS</span></div>
+            <div class="skill"><img src="assets/skills/terminal.svg" alt="Bash"><span>Bash</span></div>
+            <div class="skill"><img src="assets/skills/paper-plane.svg" alt="NATS"><span>NATS</span></div>
+            <div class="skill"><img src="assets/skills/robot.svg" alt="GitHub Actions"><span>GitHub Actions</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education section conveys academic background succinctly. -->
+      <section id="education" class="section">
+        <div class="container">
+          <h2>Education</h2>
+          <!-- Education entries redesigned to include icons and improved layout -->
+          <article class="education-entry">
+            <div class="education-logo">
+              <!-- Use a custom education icon to represent the university degree -->
+              <img src="assets/company/education_icon.png" alt="Education icon" />
+            </div>
+            <div class="education-details">
+              <h3>BSc in Information &amp; Communication Engineering</h3>
+              <p class="institution">Bangladesh University of Professionals</p>
+              <p class="date">2017 – 2020 · Dhaka, Bangladesh</p>
+              <!-- Thesis details integrated subtly as part of the degree description -->
+              <p class="thesis"><strong>Thesis:</strong> Elevator Control Optimisation using Automated Planning</p>
+              <a class="thesis-link" href="https://github.com/hmsayem/elevator-control-optimisation" target="_blank" rel="noopener">View Thesis on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact section offers ways to reach out without exposing your phone. -->
+      <section id="contact" class="section">
+        <div class="container">
+          <h2>Contact</h2>
+          <p>
+            Feel free to reach out!
+          </p>
+          <div class="contact-links">
+            <a href="mailto:hm.sayem@gmail.com" class="contact-link">
+              <img src="assets/envelope.svg" alt="Email" class="icon" />Email
+            </a>
+            <a href="https://github.com/hmsayem" target="_blank" rel="noopener" class="contact-link">
+              <img src="assets/github.svg" alt="GitHub" class="icon" />GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/hmsayem" target="_blank" rel="noopener" class="contact-link">
+              <img src="assets/linkedin.svg" alt="LinkedIn" class="icon" />LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Hossain Mahmud. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- JavaScript enables the theme toggle and other interactions. -->
+    <script src="script.js"></script>
+  </body>
+</html>

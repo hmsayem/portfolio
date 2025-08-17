@@ -1,0 +1,562 @@
+/* Import a modern sans-serif typeface for a clean look. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* CSS reset: remove default margins/padding and set box sizing. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Root variables define the colour palette and sizing used throughout the site. */
+:root {
+  --primary: #667eea;
+  --secondary: #764ba2;
+  --bg: #ffffff;
+  --text: #1f2345;
+  --muted: #5c5c7a;
+  --card-bg: #f5f7fb;
+  --border-radius: 0.75rem;
+  --container-width: 960px;
+  --transition: 0.3s ease;
+}
+
+/* When the body has the `dark` class these variables are overridden for a dark theme. */
+body.dark {
+  --bg: #0e1330;
+  --text: #eceef8;
+  --muted: #a1a5c6;
+  --card-bg: #18214c;
+  --primary: #764ba2;
+  --secondary: #667eea;
+}
+
+/* Base styles. */
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--secondary);
+}
+
+/* Container class centralises content and sets a max‑width. */
+.container {
+  width: 90%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+/* Navbar styling */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(6px);
+  transition: background-color var(--transition);
+}
+
+.navbar .logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-links a {
+  color: #ffffff;
+  font-weight: 500;
+  transition: opacity var(--transition);
+}
+
+.nav-links a:hover {
+  opacity: 0.75;
+}
+
+/* Theme toggle button styling */
+.theme-toggle {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--card-bg);
+  cursor: pointer;
+  transition: background-color var(--transition);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+.theme-toggle .toggle-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  transition: transform var(--transition), background-color var(--transition);
+  transform: translateX(0);
+}
+
+body.dark .theme-toggle .toggle-circle {
+  transform: translateX(24px);
+  background-color: var(--secondary);
+}
+
+/* Hero section */
+#hero {
+  height: 100vh;
+  background-image: url('assets/hero-bg.png');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Add a dark overlay over the hero image for better text contrast */
+#hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+/* Ensure hero content sits above the overlay */
+#hero .hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 1rem;
+}
+
+#hero h1 {
+  font-size: clamp(2rem, 5vw + 1rem, 3.5rem);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+#hero .tagline {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  background-image: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #ffffff;
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* General section styling */
+.section {
+  padding: 4rem 0;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Cards share a common style for consistency. */
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color var(--transition);
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.card .date,
+.card .institution {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.card ul {
+  list-style: inside disc;
+  margin-left: 1rem;
+}
+
+.card ul li {
+  margin-bottom: 0.5rem;
+}
+
+/* Experience cards adjust to a grid on larger screens */
+.experience-card {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .experience-card {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
+    margin-right: 2%;
+  }
+  .experience-card:last-child {
+    margin-right: 0;
+  }
+}
+
+/* Experience and achievement entries with company/project logos */
+.experience-entry,
+.achievement-entry {
+  display: flex;
+  align-items: flex-start;
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.experience-entry:hover,
+.achievement-entry:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.company-logo img,
+.achievement-logo img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-right: 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--bg);
+  padding: 0.25rem;
+}
+
+/* Placeholder style for a custom achievement logo when an official logo isn't available */
+.achievement-logo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-right: 1.25rem;
+  border-radius: 0.5rem;
+  background-image: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.experience-details h3,
+.achievement-details h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.experience-details .date {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.experience-details ul,
+.achievement-details ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .experience-entry,
+  .achievement-entry {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .company-logo img,
+  .achievement-logo img {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Thesis or additional education entries styling */
+/* Education entries redesigned with prominent left border and larger icons */
+.education-entry {
+  display: flex;
+  align-items: flex-start;
+  background-color: var(--card-bg);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: box-shadow var(--transition), background-color var(--transition);
+}
+.education-entry:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.education-logo img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin-right: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  /* Use the card background for the icon container to ensure contrast in both themes */
+  background-color: var(--card-bg);
+  padding: 0.3rem;
+}
+.education-details h3 {
+  margin: 0;
+  margin-bottom: 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.education-details p {
+  margin: 0.2rem 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.education-details a {
+  display: inline-block;
+  margin-top: 0.4rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+.education-details a:hover {
+  color: var(--secondary);
+}
+
+/* In dark mode invert education logos for contrast */
+/* Do not invert education icons in dark mode to preserve their colour */
+
+/* Thesis text and link styling within the education card */
+.education-details .thesis {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.education-details .thesis strong {
+  font-weight: 600;
+  color: var(--text);
+}
+.education-details .thesis-link {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+.education-details .thesis-link:hover {
+  color: var(--secondary);
+}
+
+/* Projects grid uses flex for responsive layout */
+.projects-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .projects-grid {
+    flex-direction: row;
+  }
+  .project-card {
+    flex: 1;
+  }
+}
+
+/* Skills grid arranges categories side by side on larger screens */
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .skills-grid {
+    flex-direction: row;
+  }
+  .skill-category {
+    flex: 1;
+  }
+}
+
+/* Contact links with icons */
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-top: 1rem;
+}
+
+/* Project lists inside the experience cards */
+.project-list {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0.5rem;
+}
+
+.project-list li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.project-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 0.5rem;
+  filter: none;
+}
+
+/* Invert project icons in dark mode for visibility */
+body.dark .project-icon {
+  filter: brightness(0) invert(1);
+}
+
+@media (min-width: 480px) {
+  .contact-links {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.contact-link .icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  /* No filter in light mode; icons retain their original colour. */
+  filter: none;
+}
+
+/* In dark mode invert the icons so they remain visible on a dark background. */
+body.dark .contact-link .icon {
+  /* Invert icons and make them white on dark backgrounds. */
+  filter: brightness(0) invert(1);
+}
+
+/* Footer styling */
+footer {
+  padding: 2rem 0;
+  background-color: var(--card-bg);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+  transition: background-color var(--transition);
+}
+
+/* Bio section styles */
+.bio-section .bio {
+  font-size: 1.25rem;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+/* Skills icons grid */
+.skills-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  width: 100px;
+  height: 100px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.skill:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.skill img {
+  width: 32px;
+  height: 32px;
+  filter: none;
+  transition: filter var(--transition);
+}
+
+.skill span {
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--text);
+}
+
+/* Invert skill icons in dark mode */
+body.dark .skill img {
+  filter: brightness(0) invert(1);
+}
