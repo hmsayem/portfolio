@@ -560,3 +560,75 @@ footer {
 body.dark .skill img {
   filter: brightness(0) invert(1);
 }
+
+/* Hide nav links on small screens */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--card-bg); /* uses variable for light/dark mode */
+    color: var(--text); /* ensures text is visible */
+    flex-direction: column;
+    width: 200px;
+    display: none;
+    padding: 1rem;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  .nav-links a {
+    color: var(--text); /* also make links use variable */
+    padding: 0.5rem 0;
+  }
+
+  .nav-links a:hover {
+    color: var(--primary); /* hover highlight still works */
+  }
+
+  .nav-links.show {
+    display: flex; /* show when toggled */
+  }
+
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .menu-toggle .bar {
+    height: 3px;
+    width: 100%;
+    background-color: var(--text);
+    border-radius: 2px;
+  }
+
+  /* Hide theme toggle if needed on very small screens */
+  .theme-toggle {
+    margin-left: 1rem;
+  }
+}
+
+/* Keep nav links horizontal on larger screens */
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none;
+  }
+  .nav-links {
+    display: flex !important;
+    position: static;
+    flex-direction: row;
+    width: auto;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+ 
